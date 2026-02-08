@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Classic Modern Hotels & Suites - Feedback Portal</title>
+    <!-- Google Fonts Import -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Cormorant+Garamond:wght@300;400;600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ========================================
+           GLOBAL STYLES
+           ======================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --light-bg: #ecf0f1;
+            --dark-text: #2c3e50;
+            --light-text: #7f8c8d;
+            --white: #ffffff;
+            --border-color: #bdc3c7;
+            --gold: #d4af37;
+            --shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 8px 20px rgba(0, 0, 0, 0.15);
+            --transition: all 0.3s ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-text);
+            background-color: var(--light-bg);
+        }
+
+        /* ========================================
+           IMAGE CAROUSEL WITH HEADER OVERLAY
+           ======================================== */
+
+        .carousel-header-section {
+            position: relative;
+            width: 100%;
+            height: 170px;
+            overflow: hidden;
+            background: var(--gold);
+        }
+
+        .image-carousel {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .carousel-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .carousel-image.active {
+            opacity: 1;
+        }
+
+        .carousel-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(44, 62, 80, 0.4) 0%, rgba(52, 152, 219, 0.3) 100%);
+            z-index: 5;
+        }
+
+        /* ========================================
+           STARS BACKGROUND - ENHANCED
+           ======================================== */
+
+        .stars-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0.8), rgba(212, 175, 55, 0.6));
+            border-radius: 50%;
+            box-shadow: 
+                0 0 6px rgba(255, 255, 255, 0.8),
+                0 0 12px rgba(255, 255, 255, 0.6),
+                0 0 18px rgba(212, 175, 55, 0.4),
+                inset -1px -1px 2px rgba(0, 0, 0, 0.2);
+            animation: twinkleAndShine 4s infinite;
+        }
+
+        @keyframes twinkleAndShine {
+            0%, 100% {
+                opacity: 0.4;
+                transform: scale(0.8);
+                box-shadow: 
+                    0 0 6px rgba(255, 255, 255, 0.4),
+                    0 0 12px rgba(255, 255, 255, 0.2),
+                    0 0 18px rgba(212, 175, 55, 0.2),
+                    inset -1px -1px 2px rgba(0, 0, 0, 0.2);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.1);
+                box-shadow: 
+                    0 0 10px rgba(255, 255, 255, 1),
+                    0 0 20px rgba(255, 255, 255, 0.8),
+                    0 0 30px rgba(212, 175, 55, 0.6),
+                    0 0 40px rgba(255, 255, 200, 0.4),
+                    inset -1px -1px 3px rgba(0, 0, 0, 0.3);
+            }
+        }
+
+        @keyframes shimmer {
+            0%, 100% {
+                background-position: -1000px 0;
+            }
+            50% {
+                background-position: 1000px 0;
+            }
+        }
+
+        .carousel-header-section.show-stars .stars-background {
+            opacity: 1;
+        }
+
+        .carousel-header-section.hide-stars .stars-background {
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .header-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 12px 15px;
+        }
+
+        /* ========================================
+           HEADER (Now Overlaid on Carousel)
+           ======================================== */
+
+        .header {
+            background: transparent;
+            box-shadow: none;
+            position: relative;
+            z-index: 10;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0;
+        }
+
+        .logo h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--white);
+            margin-bottom: 1px;
+            letter-spacing: -1px;
+            text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.6);
+        }
+
+        .tagline {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--white);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-family: 'Poppins', sans-serif;
+            color: var(--white);
+            font-weight: 500;
+            position: relative;
+            transition: var(--transition);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            font-size: 11px;
+        }
+
+        .nav-link:hover {
+            color: var(--gold);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--white);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .btn-login {
+            padding: 10px 24px;
+            background: var(--secondary-color);
+            color: var(--white);
+            border-radius: 8px;
+        }
+
+        .btn-login::after {
+            display: none;
+        }
+
+        /* ========================================
+           BUTTONS & LINKS
+           ======================================== */
+
+        .btn-primary {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, var(--secondary-color) 0%, #2980b9 100%);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            padding: 10px 24px;
+            background: var(--light-bg);
+            color: var(--dark-text);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-secondary:hover {
+            background: var(--dark-text);
+            color: var(--white);
+        }
+
+        a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--primary-color);
+        }
+
+        /* ========================================
+           HERO SECTION
+           ======================================== */
+
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: var(--white);
+            padding: 80px 20px;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .hero-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 56px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            animation: slideDown 0.8s ease;
+            letter-spacing: -1.5px;
+        }
+
+        .hero-content p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            font-weight: 300;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            animation: slideUp 0.8s ease 0.2s both;
+            letter-spacing: 0.5px;
+        }
+
+        .hero .btn-primary {
+            animation: slideUp 0.8s ease 0.4s both;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ========================================
+           FEEDBACK FORM SECTION
+           ======================================== */
+
+        .feedback-section {
+            max-width: 900px;
+            margin: 0 auto 60px;
+            padding: 0 20px;
+        }
+
+        .form-container {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .form-container h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 40px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .form-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--light-text);
+            margin-bottom: 30px;
+            font-size: 18px;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .form-fieldset {
+            border: 2px solid var(--light-bg);
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 25px;
+            background: #fafafa;
+        }
+
+        .form-fieldset legend {
+            padding: 0 10px;
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary-color);
+            letter-spacing: -0.5px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            color: var(--dark-text);
+            font-size: 14px;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group input[type="tel"],
+        .form-group input[type="date"],
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--light-bg);
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 4px rgba(52, 152, 219, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* ========================================
+           RATING STARS
+           ======================================== */
+
+        .rating-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .rating-group input[type="radio"] {
+            display: none;
+        }
+
+        .star-icon {
+            font-size: 32px;
+            color: var(--light-bg);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .rating-group input[type="radio"]:checked ~ .star-icon,
+        .star-icon:hover,
+        .star-icon:hover ~ .star-icon {
+            color: var(--warning-color);
+        }
+
+        .rating-value {
+            display: block;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            color: var(--light-text);
+            margin-top: 5px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .checkbox-group label {
+            margin-bottom: 0;
+            cursor: pointer;
+            font-weight: 500;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* ========================================
+           FORM ACTIONS
+           ======================================== */
+
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        /* ========================================
+           SUCCESS MESSAGE
+           ======================================== */
+
+        .success-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--white);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+            z-index: 1000;
+            animation: popIn 0.5s ease;
+        }
+
+        .success-content {
+            animation: popIn 0.5s ease;
+        }
+
+        .success-icon {
+            display: block;
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 20px;
+            background: var(--success-color);
+            color: var(--white);
+            border-radius: 50%;
+            line-height: 60px;
+            font-size: 32px;
+        }
+
+        .success-message h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .success-message p {
+            font-family: 'Poppins', sans-serif;
+            color: var(--light-text);
+            font-size: 14px;
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        /* ========================================
+           STATS SECTION
+           ======================================== */
+
+        .stats-section {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 60px 20px;
+            margin: 60px 0;
+        }
+
+        .stats-section h2 {
+            font-family: 'Playfair Display', serif;
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 44px;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .stat-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+            font-weight: 700;
+        }
+
+        .stat-card p {
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 400;
+        }
+
+        /* ========================================
+           FOOTER
+           ======================================== */
+
+        .footer {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 40px 20px 20px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto 30px;
+        }
+
+        .footer-section h4 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .footer-section p {
+            font-family: 'Poppins', sans-serif;
+            margin-bottom: 10px;
+            opacity: 0.8;
+            font-size: 13px;
+        }
+
+        .social-link {
+            display: inline-block;
+            margin-right: 15px;
+            color: var(--secondary-color);
+            transition: var(--transition);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .social-link:hover {
+            color: var(--warning-color);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 20px;
+            text-align: center;
+            opacity: 0.8;
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+        }
+
+        /* ========================================
+           LOADING INDICATOR
+           ======================================== */
+
+        .loading-indicator {
+            display: none;
+            text-align: center;
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        /* ========================================
+           RESPONSIVE DESIGN
+           ======================================== */
+
+        @media (max-width: 768px) {
+            .carousel-header-section {
+                height: 150px;
+            }
+
+            .logo h1 {
+                font-size: 22px;
+            }
+
+            .tagline {
+                font-size: 9px;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-link {
+                font-size: 10px;
+            }
+
+            .hero-content h2 {
+                font-size: 36px;
+            }
+
+            .hero-content p {
+                font-size: 16px;
+            }
+
+            .form-container {
+                padding: 20px;
+            }
+
+            .form-container h2 {
+                font-size: 28px;
+            }
+
+            .form-fieldset {
+                padding: 15px;
+            }
+
+            .form-fieldset legend {
+                font-size: 18px;
+            }
+
+            .stats-section h2 {
+                font-size: 32px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 15px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .btn-secondary,
+            .btn-primary {
+                width: 100%;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 8px;
+                text-align: center;
+            }
+
+            .nav-links {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .carousel-header-section {
+                height: 130px;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 6px;
+                text-align: center;
+            }
+
+            .logo h1 {
+                font-size: 18px;
+            }
+
+            .tagline {
+                font-size: 8px;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .nav-link {
+                font-size: 9px;
+            }
+
+            .hero-content h2 {
+                font-size: 28px;
+            }
+
+            .hero-content p {
+                font-size: 14px;
+            }
+
+            .form-container {
+                padding: 15px;
+            }
+
+            .form-container h2 {
+                font-size: 24px;
+            }
+
+            .header-overlay {
+                padding: 10px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container-main">
+        <!-- Image Carousel with Header Overlay -->
+        <section class="carousel-header-section show-stars" id="carouselSection">
+            <div class="image-carousel">
+                <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1200&h=170&fit=crop" alt="" class="carousel-image active">
+                <img src="https://images.unsplash.com/photo-1594080494700-0fde4c2b8b50?w=1200&h=170&fit=crop" alt="" class="carousel-image">
+                <img src="https://images.unsplash.com/photo-1571508601166-72f6aea65c95?w=1200&h=170&fit=crop" alt="" class="carousel-image">
+            </div>
+            
+            <!-- Stars Background -->
+            <div class="stars-background" id="starsBackground"></div>
+            
+            <div class="carousel-overlay"></div>
+            
+            <!-- Header Overlay -->
+            <div class="header-overlay">
+                <header class="header">
+                    <div class="header-content">
+                        <div class="logo">
+                            <h1>The Classic Modern Hotels & Suites</h1>
+                            <p class="tagline">Your Feedback Matters</p>
+                        </div>
+                        <nav class="nav-links">
+                            <a href="#home" class="nav-link">Home</a>
+                            <a href="#about" class="nav-link">About</a>
+                            <a href="#feedback-form" class="nav-link">Feedback</a>
+                        </nav>
+                    </div>
+                </header>
+            </div>
+        </section>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h2>Share Your Experience</h2>
+                <p>Help us improve by sharing your valuable feedback about your stay at The Classic Modern Hotels & Suites</p>
+                <a href="#feedback-form" class="btn-primary">Leave a Review</a>
+            </div>
+        </section>
+
+        <!-- Feedback Form Section -->
+        <section id="feedback-form" class="feedback-section">
+            <div class="form-container">
+                <h2>Guest Feedback Form</h2>
+                <p class="form-subtitle">We'd love to hear from you!</p>
+
+                <form id="feedbackForm" class="feedback-form">
+                    <!-- Guest Information -->
+                    <fieldset class="form-fieldset">
+                        <legend>Guest Information</legend>
+                        
+                        <div class="form-group">
+                            <label for="guestName">Full Name *</label>
+                            <input 
+                                type="text" 
+                                id="guestName" 
+                                name="guestName" 
+                                placeholder="Enter your full name" 
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="guestEmail">Email Address *</label>
+                            <input 
+                                type="email" 
+                                id="guestEmail" 
+                                name="guestEmail" 
+                                placeholder="Enter your email" 
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="guestPhone">Phone Number</label>
+                            <input 
+                                type="tel" 
+                                id="guestPhone" 
+                                name="guestPhone" 
+                                placeholder="Enter your phone number"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="checkInDate">Check-in Date *</label>
+                            <input 
+                                type="date" 
+                                id="checkInDate" 
+                                name="checkInDate" 
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="roomNumber">Suite Number</label>
+                            <input 
+                                type="text" 
+                                id="roomNumber" 
+                                name="roomNumber" 
+                                placeholder="e.g., 101, 205"
+                            >
+                        </div>
+                    </fieldset>
+
+                    <!-- Rating Section -->
+                    <fieldset class="form-fieldset">
+                        <legend>Rate Your Experience</legend>
+                        
+                        <div class="form-group">
+                            <label>Overall Experience *</label>
+                            <div class="rating-group">
+                                <input type="radio" id="rating1" name="overallRating" value="1" required>
+                                <label for="rating1" class="star-icon">★</label>
+                                
+                                <input type="radio" id="rating2" name="overallRating" value="2">
+                                <label for="rating2" class="star-icon">★</label>
+                                
+                                <input type="radio" id="rating3" name="overallRating" value="3">
+                                <label for="rating3" class="star-icon">★</label>
+                                
+                                <input type="radio" id="rating4" name="overallRating" value="4">
+                                <label for="rating4" class="star-icon">★</label>
+                                
+                                <input type="radio" id="rating5" name="overallRating" value="5">
+                                <label for="rating5" class="star-icon">★</label>
+                            </div>
+                            <span id="ratingValue" class="rating-value">Select a rating</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Suite Cleanliness *</label>
+                            <select name="roomCleanliness" required>
+                                <option value="">Select rating</option>
+                                <option value="Excellent">Excellent</option>
+                                <option value="Good">Good</option>
+                                <option value="Average">Average</option>
+                                <option value="Poor">Poor</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Staff Service *</label>
+                            <select name="staffService" required>
+                                <option value="">Select rating</option>
+                                <option value="Excellent">Excellent</option>
+                                <option value="Good">Good</option>
+                                <option value="Average">Average</option>
+                                <option value="Poor">Poor</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Amenities & Facilities *</label>
+                            <select name="amenities" required>
+                                <option value="">Select rating</option>
+                                <option value="Excellent">Excellent</option>
+                                <option value="Good">Good</option>
+                                <option value="Average">Average</option>
+                                <option value="Poor">Poor</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Food & Beverage *</label>
+                            <select name="foodBeverage" required>
+                                <option value="">Select rating</option>
+                                <option value="Excellent">Excellent</option>
+                                <option value="Good">Good</option>
+                                <option value="Average">Average</option>
+                                <option value="Poor">Poor</option>
+                            </select>
+                        </div>
+                    </fieldset>
+
+                    <!-- Feedback Details -->
+                    <fieldset class="form-fieldset">
+                        <legend>Your Feedback</legend>
+
+                        <div class="form-group">
+                            <label for="positives">What did you like most? *</label>
+                            <textarea 
+                                id="positives" 
+                                name="positives" 
+                                rows="4" 
+                                placeholder="Tell us what you enjoyed about your stay at The Classic Modern Hotels & Suites..."
+                                required
+                            ></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="improvements">What could we improve? *</label>
+                            <textarea 
+                                id="improvements" 
+                                name="improvements" 
+                                rows="4" 
+                                placeholder="Share areas where we can do better..."
+                                required
+                            ></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="additionalComments">Additional Comments</label>
+                            <textarea 
+                                id="additionalComments" 
+                                name="additionalComments" 
+                                rows="4" 
+                                placeholder="Any other feedback or suggestions..."
+                            ></textarea>
+                        </div>
+
+                        <div class="form-group checkbox-group">
+                            <input 
+                                type="checkbox" 
+                                id="willReturn" 
+                                name="willReturn"
+                            >
+                            <label for="willReturn">I would recommend The Classic Modern Hotels & Suites to others</label>
+                        </div>
+
+                        <div class="form-group checkbox-group">
+                            <input 
+                                type="checkbox" 
+                                id="sharePermission" 
+                                name="sharePermission"
+                            >
+                            <label for="sharePermission">You can share my feedback on your website</label>
+                        </div>
+                    </fieldset>
+
+                    <!-- Form Actions -->
+                    <div class="form-actions">
+                        <button type="reset" class="btn-secondary">Clear Form</button>
+                        <button type="submit" class="btn-primary">Submit Feedback</button>
+                    </div>
+                    <div class="loading-indicator" id="loadingIndicator">Submitting your feedback...</div>
+                </form>
+
+                <!-- Success Message -->
+                <div id="successMessage" class="success-message" style="display: none;">
+                    <div class="success-content">
+                        <span class="success-icon">✓</span>
+                        <h3>Thank You!</h3>
+                        <p>Your feedback has been successfully submitted. We appreciate your input at The Classic Modern Hotels & Suites!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistics Section -->
+        <section class="stats-section">
+            <h2>Guest Satisfaction at The Classic Modern Hotels & Suites</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>4.8</h3>
+                    <p>Average Rating</p>
+                </div>
+                <div class="stat-card">
+                    <h3>2,500+</h3>
+                    <p>Reviews Received</p>
+                </div>
+                <div class="stat-card">
+                    <h3>95%</h3>
+                    <p>Guest Satisfaction</p>
+                </div>
+                <div class="stat-card">
+                    <h3>24/7</h3>
+                    <p>Support Available</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>The Classic Modern Hotels & Suites</h4>
+                    <p>Providing excellence in hospitality since 2015</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Us</h4>
+                    <p>Email: vivh5008@gmail.com</p>
+                    <p>Phone: 276 230 3305</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-link">Facebook</a>
+                        <a href="#" class="social-link">Twitter</a>
+                        <a href="#" class="social-link">Instagram</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 The Classic Modern Hotels & Suites. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Firebase SDK & Form Handler -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
+        import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
+
+        // Your Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCAfsy0HmgXL9IIRGw0Rp6_yPrPW49zbmY",
+            authDomain: "classic-modern-hotel.firebaseapp.com",
+            projectId: "classic-modern-hotel",
+            storageBucket: "classic-modern-hotel.firebasestorage.app",
+            messagingSenderId: "218018943638",
+            appId: "1:218018943638:web:f118659b9af9fd079828b7"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // ========================================
+        // STARS GENERATION
+        // ========================================
+
+        function generateStars() {
+            const starsBackground = document.getElementById('starsBackground');
+            const numberOfStars = 80;
+            
+            starsBackground.innerHTML = '';
+            
+            for (let i = 0; i < numberOfStars; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                
+                const size = Math.random() * 5 + 3;
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                
+                star.style.animationDelay = Math.random() * 4 + 's';
+                star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                
+                starsBackground.appendChild(star);
+            }
+        }
+
+        window.addEventListener('load', generateStars);
+
+        // ========================================
+        // IMAGE CAROUSEL FUNCTIONALITY
+        // ========================================
+
+        const carouselImages = document.querySelectorAll('.carousel-image');
+        const carouselSection = document.getElementById('carouselSection');
+        let currentImageIndex = 0;
+
+        function preloadImages() {
+            carouselImages.forEach((img) => {
+                const imageLoader = new Image();
+                imageLoader.src = img.src;
+            });
+        }
+
+        function changeCarouselImage() {
+            const activeImage = carouselImages[currentImageIndex];
+            const isImageShowing = activeImage.classList.contains('active') && activeImage.style.opacity !== '0';
+            
+            if (isImageShowing) {
+                carouselSection.classList.remove('show-stars');
+                carouselSection.classList.add('hide-stars');
+            } else {
+                carouselSection.classList.add('show-stars');
+                carouselSection.classList.remove('hide-stars');
+            }
+            
+            carouselImages[currentImageIndex].classList.remove('active');
+            currentImageIndex = (currentImageIndex + 1) % carouselImages.length;
+            carouselImages[currentImageIndex].classList.add('active');
+            
+            setTimeout(() => {
+                const newActiveImage = carouselImages[currentImageIndex];
+                if (newActiveImage.classList.contains('active') && parseFloat(newActiveImage.style.opacity || 0) > 0.5) {
+                    carouselSection.classList.remove('show-stars');
+                    carouselSection.classList.add('hide-stars');
+                } else {
+                    carouselSection.classList.add('show-stars');
+                    carouselSection.classList.remove('hide-stars');
+                }
+            }, 500);
+        }
+
+        window.addEventListener('load', function() {
+            preloadImages();
+            carouselSection.classList.add('show-stars');
+        });
+
+        setInterval(changeCarouselImage, 5000);
+
+        // ========================================
+        // FEEDBACK FORM FUNCTIONALITY WITH FIREBASE
+        // ======================================== */
+
+        const feedbackForm = document.getElementById('feedbackForm');
+        const successMessage = document.getElementById('successMessage');
+        const loadingIndicator = document.getElementById('loadingIndicator');
+        const ratingInputs = document.querySelectorAll('input[name="overallRating"]');
+        const ratingValue = document.getElementById('ratingValue');
+
+        // Update rating display
+        ratingInputs.forEach(input => {
+            input.addEventListener('change', function() {
+                const ratings = ['', '⭐', '⭐⭐', '⭐⭐⭐', '⭐⭐⭐⭐', '⭐⭐⭐⭐⭐'];
+                ratingValue.textContent = `${this.value}/5 ${ratings[this.value]}`;
+                ratingValue.style.color = '#f39c12';
+            });
+        });
+
+        // Handle form submission with Firebase
+        feedbackForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            loadingIndicator.style.display = 'block';
+
+            try {
+                // Collect form data
+                const formData = {
+                    guestName: document.getElementById('guestName').value,
+                    guestEmail: document.getElementById('guestEmail').value,
+                    guestPhone: document.getElementById('guestPhone').value,
+                    checkInDate: document.getElementById('checkInDate').value,
+                    roomNumber: document.getElementById('roomNumber').value,
+                    overallRating: parseInt(document.querySelector('input[name="overallRating"]:checked')?.value || 0),
+                    roomCleanliness: document.querySelector('select[name="roomCleanliness"]').value,
+                    staffService: document.querySelector('select[name="staffService"]').value,
+                    amenities: document.querySelector('select[name="amenities"]').value,
+                    foodBeverage: document.querySelector('select[name="foodBeverage"]').value,
+                    positives: document.getElementById('positives').value,
+                    improvements: document.getElementById('improvements').value,
+                    additionalComments: document.getElementById('additionalComments').value,
+                    willReturn: document.getElementById('willReturn').checked,
+                    sharePermission: document.getElementById('sharePermission').checked,
+                    submittedAt: serverTimestamp()
+                };
+
+                // Add to Firestore
+                const docRef = await addDoc(collection(db, "hotelFeedback"), formData);
+                
+                console.log('Feedback submitted with ID:', docRef.id);
+
+                loadingIndicator.style.display = 'none';
+                
+                // Show success message
+                feedbackForm.style.display = 'none';
+                successMessage.style.display = 'block';
+                
+                // Reset and hide after 3 seconds
+                setTimeout(() => {
+                    feedbackForm.reset();
+                    feedbackForm.style.display = 'block';
+                    successMessage.style.display = 'none';
+                    ratingValue.textContent = 'Select a rating';
+                    ratingValue.style.color = '#7f8c8d';
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }, 3000);
+
+            } catch (error) {
+                loadingIndicator.style.display = 'none';
+                console.error('Error submitting feedback:', error);
+                alert('Error submitting feedback: ' + error.message);
+            }
+        });
+
+        // Smooth scroll for links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && href !== '#home') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('The Classic Modern Hotels & Suites - Feedback System Initialized with Firebase');
+        });
+    </script>
+</body>
+</html>
